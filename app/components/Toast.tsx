@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
 import { CrosshairCorners, Icon } from "@blueshift-gg/ui-components";
 import { toast as sonnerToast } from "sonner";
 
@@ -13,7 +14,9 @@ interface ToastProps {
   className?: string;
 }
 
-const iconMap: Record<ToastVariant, string> = {
+type IconName = ComponentProps<typeof Icon>["name"];
+
+const iconMap: Record<ToastVariant, IconName> = {
   success: "Check",
   error: "Cross",
   info: "Info",

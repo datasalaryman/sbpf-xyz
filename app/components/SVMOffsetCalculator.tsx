@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Button, CrosshairCorners, Icon, Tabs } from "@blueshift-gg/ui-components";
 import { Project, Account } from "../types";
 import OffsetDisplay from "./OffsetDisplay";
+import InstructionMemoryVisualization from "./InstructionMemoryVisualization";
 import { toast } from "./Toast";
 import { useProjectStore } from "../stores/store";
 import { WelcomeScreen } from "./WelcomeScreen";
@@ -365,6 +366,23 @@ const SVMOffsetCalculator = () => {
                   accounts={accounts}
                   instructionData={instructionData}
                   language={language}
+                />
+              </div>
+              <div className="relative p-0.5 px-2 w-max">
+                <span className="px-1 text-xl text-shade-primary font-medium">
+                  Instruction Memory Layout
+                </span>
+                <CrosshairCorners
+                  animationDelay={0}
+                  size={4}
+                  spacingX={0}
+                  className="text-shade-mute"
+                />
+              </div>
+              <div className="p-3 flex flex-col gap-y-4 bg-card-solid/50">
+                <InstructionMemoryVisualization
+                  accounts={accounts}
+                  instructionData={instructionData}
                 />
               </div>
             </div>
